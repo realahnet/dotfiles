@@ -18,7 +18,8 @@ Singleton {
     // Checked before class rules, like waybar's universal title overrides.
     readonly property var titleRules: [
         { re: "youtube",  icon: "" },
-        { re: "opencode", icon: "󰚩" }
+        { re: "opencode", icon: "󰚩" },
+        { re: "epic games launcher", icon: "󰊗" }
     ]
 
     readonly property var classRules: [
@@ -29,6 +30,7 @@ Singleton {
 
         // Code & development
         { re: "^(code|code-url-handler|com\.microsoft\.VSCode)$", icon: "󰨞" },
+        { re: "^(cursor|cursor-url-handler)$",              icon: "" },
         { re: "^(opencode)$",                               icon: "󰚩" },
         { re: "^(meld|org\.gnome\.Meld)$",                icon: "F" },
         { re: "^(micro)$",                                  icon: "󰘦" },
@@ -64,6 +66,7 @@ Singleton {
 
         // Gaming & launchers
         { re: "^(steam)$",                                  icon: "󰓓" },
+        { re: "^(EpicGamesLauncher|epicgameslauncher\.exe)$", icon: "󰊗" },
         { re: "^(net\.lutris\.Lutris|net\.lutris\.Lutris1|lutris)$", icon: "󰺵" },
         { re: "^(org\.vinegarhq\.Sober)$",                icon: "󰲡" },
         { re: "^(com\.modrinth\.ModrinthApp)$",           icon: "󰍳" },
