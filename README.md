@@ -77,29 +77,29 @@ Make sure to read the keybind section in hyprland.lua for all the relevant keybi
 
 | Keybinding | Action & Description |
 | :--- | :--- |
-| `Alt + T` | Opens default terminal (`kitty`) |
-| `Alt + F` | Opens default file manager (`nemo`) |
-| `Alt + B` | Opens browser (`google-chrome-stable`) |
-| `Alt + M` | Locks the screen (`Quickshell`) |
-| `Alt + V` | Toggles mono/blue theme (wallpaper + colors) and shows the theme card (`Quickshell`) |
-| `Alt + Shift + S` | Captures region screenshot (`hyprshot`) |
-| `Alt + Space` | Opens application launcher (`rofi`) |
-| `Alt + .` | Opens emoji picker (`rofi`) |
-| `Alt + Shift + Space` | Opens command runner (`rofi`) |
-| `Alt + Tab` | Cycles to the next open window |
-| `Alt + Shift + Tab` | Cycles to the previous open window |
-| `Alt + Q` | Closes the focused window |
-| `Alt + Shift + Q` | Exits Hyprland / shuts down session |
-| `Alt + P` | Opens display layout tool (`nwg-displays`) |
-| `Alt + Shift + T` | Toggles window floating mode |
-| `Alt + Shift + F` | Toggles window maximized fullscreen |
-| `Alt + H / J / K / L` | Focuses adjacent window (Left / Up / Down / Right) |
-| `Alt + Shift + H / J / K / L` | Moves focused window position (Left / Up / Down / Right) |
-| `Alt + [0-9]` | Switches active workspace |
-| `Alt + Shift + [0-9]` | Moves active window to workspace |
-| `Alt + Mouse Scroll` | Scrolls workspace forward / backward |
-| `Alt + Left Click + Drag` | Moves window |
-| `Alt + Right Click + Drag` | Resizes window |
+| `Windows + T` | Opens default terminal (`kitty`) |
+| `Windows + F` | Opens default file manager (`nemo`) |
+| `Windows + B` | Opens browser (`google-chrome-stable`) |
+| `Windows + M` | Locks the screen (`Quickshell`) |
+| `Windows + V` | Toggles mono/blue theme (wallpaper + colors) and shows the theme card (`Quickshell`) |
+| `Windows + Shift + S` | Captures region screenshot (`hyprshot`) |
+| `Windows + Space` | Opens application launcher (`rofi`) |
+| `Windows + .` | Opens emoji picker (`rofi`) |
+| `Windows + Shift + Space` | Opens command runner (`rofi`) |
+| `Windows + Tab` | Cycles to the next open window |
+| `Windows + Shift + Tab` | Cycles to the previous open window |
+| `Windows + Q` | Closes the focused window |
+| `Windows + Shift + Q` | Exits Hyprland / shuts down session |
+| `Windows + P` | Opens display layout tool (`nwg-displays`) |
+| `Windows + Shift + T` | Toggles window floating mode |
+| `Windows + Shift + F` | Toggles window maximized fullscreen |
+| `Windows + H / J / K / L` | Focuses adjacent window (Left / Up / Down / Right) |
+| `Windows + Shift + H / J / K / L` | Moves focused window position (Left / Up / Down / Right) |
+| `Windows + [0-9]` | Switches active workspace |
+| `Windows + Shift + [0-9]` | Moves active window to workspace |
+| `Windows + Mouse Scroll` | Scrolls workspace forward / backward |
+| `Windows + Left Click + Drag` | Moves window |
+| `Windows + Right Click + Drag` | Resizes window |
 
 ---
 
