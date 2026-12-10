@@ -42,6 +42,19 @@ submap, so global keybinds cannot fire. PAM is configured in
 pam.d/quickshell-lock with pam_unix.so nodelay; there is no faillock and no
 artificial delay between wrong password attempts.
 
+## Themes
+
+`SUPER + V` (hyprland.lua) runs `qs ipc call theme toggle`. ThemeManager
+flips between `mono` and `blue`: it mutates Theme's writable colors (the
+whole shell re-tints live), swaps the wallpaper via awww, pushes border
+colors to Hyprland with hyprctl, retints kitty with `kitty @ set-colors`,
+and persists the choice to `~/.config/hypr/theme.state`. hyprland.lua reads
+that same state file at boot, so borders are correct with no flash. The
+ThemeCard drops in from the top showing both wallpapers with a sliding
+highlight on the active one, and auto-hides after 2s. Keyboard RGB follows
+the same state via `hypr/scripts/kbd-theme.sh` (theme colour on AC, stays
+off on battery); the power listener and autostart call the same script.
+
 ## File map
 
 ```
@@ -76,9 +89,11 @@ quickshell/
 │   ├── LockSurface.qml          # lock UI + PAM
 │   ├── PolkitPrompt.qml         # polkit auth agent + password card
 │   ├── Idle.qml                 # idle timers, DPMS, suspend, sleep lock
+│   ├── ThemeCard.qml            # theme-switch display card (SUPER+V)
 │   └── StyledText.qml           # Text with our font/colour defaults
 └── services/
-    ├── Theme.qml                # colours, font, measurements
+    ├── Theme.qml                # colours, font, measurements (writable)
+    ├── ThemeManager.qml         # mono/blue palettes, apply + persist
     ├── ShellState.qml           # shared booleans/state
     ├── AppIcons.qml             # window class -> Nerd Font glyph
     ├── Weather.qml              # wttr.in weather singleton

@@ -35,6 +35,8 @@ Scope {
     Idle {}
     PolkitPrompt {}
 
+    ThemeCard {}
+
     IpcHandler {
         target: "lock"
 
@@ -45,6 +47,25 @@ Scope {
 
         function status(): string {
             return LockState.locked ? "locked" : "unlocked";
+        }
+    }
+
+    // Theme switching (SUPER + V in hyprland.lua).
+    IpcHandler {
+        target: "theme"
+
+        function toggle(): string {
+            ThemeManager.toggle();
+            return "ok";
+        }
+
+        function apply(name: string): string {
+            ThemeManager.apply(name, true);
+            return "ok";
+        }
+
+        function status(): string {
+            return ThemeManager.current;
         }
     }
 

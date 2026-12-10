@@ -29,9 +29,8 @@ Singleton {
     readonly property string pathA: runtimeDir + "/quickshell-lock-a.png"
     readonly property string pathB: runtimeDir + "/quickshell-lock-b.png"
     readonly property string backgroundPath: useA ? pathA : pathB
-    readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME")
-        || (Quickshell.env("HOME") + "/.config")
-    readonly property string wallpaperPath: configHome + "/wallpapers/wallpaper.jpg"
+    // Follows the active theme's wallpaper (ThemeManager).
+    readonly property string wallpaperPath: ThemeManager.wallpaperPath
     readonly property string backgroundSource:
         "file://" + (hasCapture ? backgroundPath : wallpaperPath)
 

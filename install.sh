@@ -19,6 +19,11 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 
 echo "=== Setting Wallpaper via awww ==="
-awww img ~/.config/wallpapers/wallpaper.jpg
+THEME="mono"
+if [ -f ~/.config/hypr/theme.state ]; then
+    THEME="$(cat ~/.config/hypr/theme.state)"
+fi
+[ "$THEME" = "blue" ] || THEME="mono"
+awww img "$HOME/.config/wallpapers/$THEME.jpeg"
 
 echo "Done! Restart Hyprland (Quickshell starts with it)."

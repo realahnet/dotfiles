@@ -26,10 +26,8 @@ set_ac_profile() {
     # 2. Set power profile
     powerprofilesctl set performance
 
-    # 3. Turn keyboard backlight to White @ 100%
-    if [[ -x "$RGB_SCRIPT" ]]; then
-        "$RGB_SCRIPT" -m 6 -cR 255 -cG 255 -cB 255 -b 100 >/dev/null 2>&1
-    fi
+    # 3. Keyboard backlight: theme-synced color @ 100% (script checks AC)
+    "$(dirname "$0")/kbd-theme.sh" >/dev/null 2>&1
 }
 
 set_bat_profile() {

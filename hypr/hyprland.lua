@@ -58,8 +58,8 @@ hl.on("hyprland.start", function ()
    -- 60 / 144Hz switch script depending on power state
    hl.exec_cmd("~/.config/hypr/scripts/hypr_power_listener.sh")
 
-   -- Keyboard Lighting
-   hl.exec_cmd("/opt/turbo-fan/facer_rgb.py -m 6 -cR 255 -cG 255 -cB 255")
+   -- Keyboard Lighting (theme-synced; no-op on battery)
+   hl.exec_cmd("~/.config/hypr/scripts/kbd-theme.sh")
    hl.exec_cmd("~/.config/hypr/scripts/mute-led.sh")
 
    -- Cursor Theme
@@ -102,6 +102,32 @@ hl.env("GTK_THEME", "Breeze-Dark")
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
 
+------------------
+---- THEMES ----
+------------------
+
+-- Theme state is owned by Quickshell's ThemeManager (SUPER + V runs
+-- `qs ipc call theme toggle`). This table mirrors its palettes so the
+-- border colors are correct at boot with no flash.
+local themePalettes = {
+    mono = { activeA = "#888888", activeB = "#FFFFFF", inactive = "#1E1E1E" },
+    blue = { activeA = "#279EF3", activeB = "#AEE3FF", inactive = "#082039" },
+}
+
+local function readThemeName()
+    local cfg = os.getenv("XDG_CONFIG_HOME")
+        or (os.getenv("HOME") or "") .. "/.config"
+    local f = io.open(cfg .. "/hypr/theme.state", "r")
+    if not f then return "mono" end
+    local name = f:read("*l") or ""
+    f:close()
+    name = name:gsub("%s", "")
+    if themePalettes[name] then return name end
+    return "mono"
+end
+
+local theme = themePalettes[readThemeName()]
+
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
@@ -115,8 +141,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"#888888", "#FFFFFF"}, angle = 45 },
-            inactive_border = "#1E1E1E",
+            active_border   = { colors = {theme.activeA, theme.activeB}, angle = 45 },
+            inactive_border = theme.inactive,
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -290,6 +316,9 @@ hl.window_rule({
 
 -- Screen Lock
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("qs -p ~/.config/quickshell ipc call lock lock"))
+
+-- Theme switch: flips mono/blue and shows the ThemeCard (Quickshell)
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs -p ~/.config/quickshell ipc call theme toggle"))
 
 -- Screenshot
 hl.bind(secondMod .. " + S", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))

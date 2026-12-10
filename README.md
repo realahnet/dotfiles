@@ -80,6 +80,7 @@ Make sure to read the keybind section in hyprland.lua for all the relevant keybi
 | `Alt + F` | Opens default file manager (`nemo`) |
 | `Alt + B` | Opens browser (`google-chrome-stable`) |
 | `Alt + M` | Locks the screen (`Quickshell`) |
+| `Alt + V` | Toggles mono/blue theme (wallpaper + colors) and shows the theme card (`Quickshell`) |
 | `Alt + Shift + S` | Captures region screenshot (`hyprshot`) |
 | `Alt + Space` | Opens application launcher (`rofi`) |
 | `Alt + .` | Opens emoji picker (`rofi`) |
