@@ -1,12 +1,13 @@
-# Minimal Monochrome Rice for Hyprland
+# Minimal Monochrome/Blue Rice for Hyprland
 
 
-![Home Screen](showcase/1.png)
+![Home Mono Screen](showcase/1.png)
 
-![Windows Showcase](showcase/2.png)
+![Home Blue Screen](showcase/2.png)
 
+![Theme Switcher](showcase/3.png)
 
-This rice is nothing special. Just a minimal monochrome themed rice that I am still change as I need to. This rice is my first ever attempt at hyprland and I am pretty happy with how it turned out.
+This rice is nothing special. Just a minimal monochrome/blue themed rice that I am still change as I need to. This rice is my first ever attempt at hyprland and I am pretty happy with how it turned out.
 
 > This rice was inspired by following **[josean-dev](https://github.com/josean-dev)**'s **[YouTube tutorial](https://www.youtube.com/watch?v=PEgDssV0nW0)**.
 
