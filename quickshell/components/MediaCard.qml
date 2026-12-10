@@ -289,6 +289,16 @@ PanelWindow {
                     onPaint: root.sampleAccent()
                 }
 
+                // status=Ready can arrive before the newer art's texture has
+                // been uploaded by the render thread; repaint once more after
+                // a frame so the sampler sees the new artwork (bug: slider
+                // accent stayed stale when the song changed while open).
+                Timer {
+                    id: artRepaint
+                    interval: 120
+                    onTriggered: sampler.requestPaint()
+                }
+
                 Image {
                     id: art
                     anchors.fill: parent
@@ -297,7 +307,10 @@ PanelWindow {
                     smooth: true
                     asynchronous: true
                     visible: false
-                    onStatusChanged: if (status === Image.Ready) sampler.requestPaint()
+                    onStatusChanged: if (status === Image.Ready) {
+                        sampler.requestPaint();
+                        artRepaint.restart();
+                    }
                 }
 
                 Rectangle {
@@ -615,7 +628,7 @@ PanelWindow {
             ctx.clearRect(0, 0, sampler.width, sampler.height);
             ctx.drawImage(art, 0, 0, sampler.width, sampler.height);
             data = ctx.getImageData(0, 0, sampler.width, sampler.height).data;
-        } catch (e) { root.accent = Theme.fgMuted; return; }
+        } catch (e) { if (art.status !== Image.Ready) root.accent = Theme.fgMuted; return; }
         const n = 24, br = [], bg = [], bb = [], bw = [];
         for (let k = 0; k < n; ++k) { br.push(0); bg.push(0); bb.push(0); bw.push(0); }
         for (let i = 0; i < data.length; i += 4) {
@@ -637,7 +650,7 @@ PanelWindow {
         }
         let best = 0;
         for (let k = 1; k < n; ++k) if (bw[k] > bw[best]) best = k;
-        if (bw[best] <= 0) { root.accent = Theme.fgMuted; return; }
+        if (bw[best] <= 0) { if (art.status !== Image.Ready) root.accent = Theme.fgMuted; return; }
         let r = br[best] / bw[best], g = bg[best] / bw[best], b = bb[best] / bw[best];
         const avg = (r + g + b) / 3;
         r = avg + (r - avg) * 1.4;
